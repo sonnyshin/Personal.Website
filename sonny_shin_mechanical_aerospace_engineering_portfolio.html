@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- EDIT HERE: Browser tab title -->
+    <title>Sonny Shin — Mechanical & Aerospace Engineering</title>
+
+    <!-- Tailwind CSS CDN (No build tools required) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter (Sans) & IBM Plex Mono (Technical Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: '#FFFFFF',
+                        panel: '#F8F8F7',
+                        ink: '#111111',
+                        muted: '#555555',
+                        hairline: '#E2E2E0',
+                        accent: '#1D4ED8', // Restrained engineering signal blue
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Subtle blueprint grid for image placeholders */
+        .placeholder-grid {
+            background-color: #F4F4F2;
+            background-image:
+                linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Smooth slide-over drawer transitions */
+        #project-drawer {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #drawer-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        /* Toast notification transition */
+        #toast {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        /* Active filter tab state */
+        .filter-btn.active {
+            color: #111111;
+            border-bottom-color: #1D4ED8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- =====================================================================
+         1. STICKY TOP NAVIGATION
+         ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-hairline">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- EDIT HERE: Top-left name -->
+            <a href="#" class="font-mono font-semibold text-sm tracking-widest uppercase text-ink hover:text-accent transition-colors">
+                Sonny Shin
+            </a>
+
+            <nav class="flex items-center gap-5 sm:gap-7 text-sm text-muted">
+                <a href="#work" class="hover:text-ink transition-colors">Work</a>
+                <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
+                <a href="#education" class="hover:text-ink transition-colors hidden sm:inline">Education</a>
+                <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+                <!-- EDIT HERE: Upload your PDF resume as "Sonny_Shin_Resume_2026.pdf" in the same folder -->
+                <a href="Sonny_Shin_Resume_2026.pdf" target="_blank" rel="noopener noreferrer"
+                   class="font-mono text-xs uppercase border border-hairline px-3 py-1.5 rounded-sm text-ink hover:border-ink hover:bg-panel transition-colors">
+                    Resume ↗
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO / INTRODUCTION (2-Column Grid)
+             ===================================================================== -->
+        <section class="border-b border-hairline bg-surface">
+            <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Name, Headline, Bio, Quick Contact -->
+                <div class="md:col-span-7 lg:col-span-8">
+                    <p class="font-mono text-xs uppercase tracking-wider text-accent mb-4">
+                        Irvine, CA &middot; U.S. Citizen
+                    </p>
+                    <!-- EDIT HERE: Main Hero Name -->
+                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink mb-4">
+                        Sonny Shin
+                    </h1>
+                    <!-- EDIT HERE: Engineering Headline -->
+                    <h2 class="text-xl sm:text-2xl font-medium tracking-tight text-ink leading-snug mb-6 max-w-2xl">
+                        Mechanical &amp; Aerospace Engineering — Manufacturing, Tooling Design &amp; Composites.
+                    </h2>
+                    <!-- EDIT HERE: 2-line Summary Bio -->
+                    <p class="text-base text-muted leading-relaxed max-w-2xl mb-8">
+                        M.Eng. candidate at UC Irvine (Expected June 2027) and B.S. Mechanical Engineering graduate from San Diego State University (May 2026). Hands-on focus in precision tooling, DFM/DFA, FEA, and composite layup.
+                    </p>
+
+                    <!-- Quick Contact Links / Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+                        <div class="inline-flex items-center border border-hairline bg-panel rounded-sm overflow-hidden">
+                            <a href="mailto:sonnyshin@gmail.com" class="px-3 py-2 text-ink hover:text-accent transition-colors">
+                                sonnyshin@gmail.com
+                            </a>
+                            <button onclick="copyEmail()" class="px-2.5 py-2 border-l border-hairline text-muted hover:text-ink hover:bg-surface transition-colors uppercase" title="Copy email address">
+                                Copy
+                            </button>
+                        </div>
+                        <a href="tel:4082293466" class="px-3 py-2 border border-hairline bg-panel rounded-sm text-ink hover:border-ink transition-colors">
+                            (408) 229-3466
+                        </a>
+                        <a href="https://linkedin.com/in/sonny-shin" target="_blank" rel="noopener noreferrer" class="px-3 py-2 border border-hairline bg-panel rounded-sm text-ink hover:border-ink hover:text-accent transition-colors">
+                            linkedin.com/in/sonny-shin ↗
+                        </a>
+                        <span class="px-3 py-2 border border-hairline bg-surface rounded-sm text-muted">
+                            U.S. Citizen
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Framed 4:5 Headshot Placeholder -->
+                <div class="md:col-span-5 lg:col-span-4 max-w-xs w-full md:ml-auto">
+                    <div class="aspect-[4/5] w-full border border-hairline rounded-sm placeholder-grid flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                        <!-- EDIT HERE: Upload "headshot.jpg" to your repo folder, then remove the comment tags around the <img> below and delete the placeholder text div -->
+                        <!-- <img src="headshot.jpg" alt="Sonny Shin headshot" class="absolute inset-0 w-full h-full object-cover"> -->
+
+                        <svg class="w-10 h-10 text-muted/40 mb-3" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                        <p class="font-mono text-xs text-muted font-medium">Drop headshot.jpg here</p>
+                        <p class="font-mono text-[10px] text-muted/70 mt-1">4:5 portrait recommended</p>
+                    </div>
+                    <!-- Subtle Swiss Grid Caption -->
+                    <div class="mt-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-muted border-t border-hairline pt-2">
+                        <span>FIG 00 / PORTRAIT</span>
+                        <span>33.6846&deg; N, 117.8265&deg; W</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. SELECTED PROJECTS & GALLERY (With Filter Tabs & Slide-Out Drawer)
+             ===================================================================== -->
+        <section id="work" class="border-b border-hairline bg-panel scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-6 py-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">01 / Archive</p>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Selected Projects</h2>
+                    </div>
+
+                    <!-- Category Filter Tabs -->
+                    <div class="flex flex-wrap gap-x-5 gap-y-2 border-b border-hairline text-xs font-mono">
+                        <button onclick="filterProjects('All', this)" class="filter-btn active pb-2.5 border-b-2 border-transparent text-muted hover:text-ink transition-colors">
+                            All (8)
+                        </button>
+                        <button onclick="filterProjects('Tooling & Manufacturing', this)" class="filter-btn pb-2.5 border-b-2 border-transparent text-muted hover:text-ink transition-colors">
+                            Tooling &amp; Mfg
+                        </button>
+                        <button onclick="filterProjects('Composites & Aero', this)" class="filter-btn pb-2.5 border-b-2 border-transparent text-muted hover:text-ink transition-colors">
+                            Composites &amp; Aero
+                        </button>
+                        <button onclick="filterProjects('Analysis & CAD', this)" class="filter-btn pb-2.5 border-b-2 border-transparent text-muted hover:text-ink transition-colors">
+                            Analysis &amp; CAD
+                        </button>
+                        <button onclick="filterProjects('Research & Mechatronics', this)" class="filter-btn pb-2.5 border-b-2 border-transparent text-muted hover:text-ink transition-colors">
+                            Research &amp; Mechatronics
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project Grid (Populated via JS from the editable array at the bottom of this file) -->
+                <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. EXPERIENCE (Clean CV-style Timeline Table)
+             ===================================================================== -->
+        <section id="experience" class="border-b border-hairline bg-surface scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-6 py-20">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">02 / Background</p>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Experience</h2>
+                </div>
+
+                <!-- EDIT HERE: Experience Entries -->
+                <div class="divide-y divide-hairline border-t border-b border-hairline">
+                    <!-- Role 1 -->
+                    <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-muted uppercase pt-1">
+                            July 2026 &mdash; Sept 2026
+                        </div>
+                        <div class="md:col-span-9">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+                                <h3 class="text-lg font-semibold text-ink">Manufacturing Engineering Intern</h3>
+                                <span class="font-mono text-xs text-accent">General Dynamics Ordnance &amp; Tactical Systems</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-muted leading-relaxed">
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Owned and designed 6 types of precision manufacturing tooling across 4 IPTs in SOLIDWORKS, applying DFM/DFA and GD&amp;T; managed full lifecycle from initial tooling request through IFS release and fabrication priority.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Independently supported 4 contractual tooling ramp-ups by reverse engineering legacy tooling, remodeling modular improved designs in SOLIDWORKS, and issuing updated drawings through tooling requests.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Reviewed 50+ vacuum and transfer molding tool designs in the mid IPT, identifying design flaws and recommending changes to reduce material usage, tool weight, and improve technician ergonomics.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Partnered directly with technicians to eliminate 3 shop-floor bottlenecks, designing modular tooling extensions, retrofitting custom silicone cushioning, and re-engineering single-clamp fixtures into 3-clamp assemblies.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-muted uppercase pt-1">
+                            Sept 2025 &mdash; May 2026
+                        </div>
+                        <div class="md:col-span-9">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+                                <h3 class="text-lg font-semibold text-ink">Manufacturing Engineering Lead</h3>
+                                <span class="font-mono text-xs text-accent">SDSU Senior Design Project</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-muted leading-relaxed">
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Spearheaded manufacturing for a cross-functional ME/ECE/CE team building an automated synchro tester for sponsor General Dynamics OTS; organized and ran Manufacturing Reviews and Test Readiness Reviews.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Pivoted from a $20.8K CapEx dividing-head concept to a $4.4K custom design, avoiding lengthy approval cycles and delivering 19 custom parts with 100% of Spring schedule tasks closed.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Led generation of CAM toolpaths for all custom parts as an SDSU machine shop contingency, then pivoted to the General Dynamics toolmaker when shop access fell through to keep fabrication on schedule.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Redesigned a mechanical clamp as a modular universal clamp accommodating 4 synchro sizes without reassembly, applying 50 oz-in radial preload to prevent shaft cocking and reduce assembly time.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Executed 6 Gage R&amp;R studies with GD back-end IPT technicians, adjusting preload, vice fit, and indexing parameters to reduce study variation from 87.27% to 34.48%.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 3 -->
+                    <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-muted uppercase pt-1">
+                            Aug 2025 &mdash; May 2026
+                        </div>
+                        <div class="md:col-span-9">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+                                <h3 class="text-lg font-semibold text-ink">Manufacturing Engineer</h3>
+                                <span class="font-mono text-xs text-accent">Aztec Aerospace Design (Design, Build, Fly)</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-muted leading-relaxed">
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Fabricated carbon fiber structures (fuselage, wings, and landing gear) for 2 competition aircraft using composite layup, trimming, and vacuum bagging techniques, optimizing for aerodynamic efficiency.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Performed pre-flight electrical and mechanical checks on prototype planes to ensure flight reliability during test flights.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 4 -->
+                    <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-3 font-mono text-xs text-muted uppercase pt-1">
+                            Mar 2024 &mdash; Dec 2024
+                        </div>
+                        <div class="md:col-span-9">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+                                <h3 class="text-lg font-semibold text-ink">Additive Manufacturing Undergraduate Research Assistant</h3>
+                                <span class="font-mono text-xs text-accent">SDSU Yang Lab</span>
+                            </div>
+                            <ul class="space-y-2 text-sm text-muted leading-relaxed">
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Led a 2-student research team to design and iterate a bio-inspired adhesion device using SLA 3D printing for lab testing.</span></li>
+                                <li class="flex gap-3"><span class="text-ink font-mono text-xs mt-0.5">&mdash;</span><span>Created multiple configurations on SOLIDWORKS models with varied tooth angles to optimize adhesion forces on human skin.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. EDUCATION, SKILLS & CERTIFICATIONS (3-Column Swiss Grid)
+             ===================================================================== -->
+        <section id="education" class="border-b border-hairline bg-panel scroll-mt-16">
+            <div class="max-w-6xl mx-auto px-6 py-20">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">03 / Credentials</p>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Education, Skills &amp; Certifications</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                    <!-- Column 1: Education -->
+                    <div class="border-t-2 border-ink pt-6">
+                        <p class="font-mono text-xs uppercase text-accent mb-4">Education</p>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h3 class="font-semibold text-sm text-ink">University of California, Irvine</h3>
+                                    <span class="font-mono text-[11px] text-muted whitespace-nowrap">Exp. June 2027</span>
+                                </div>
+                                <p class="text-sm text-ink mt-0.5">M.Eng. in Mechanical &amp; Aerospace Engineering</p>
+                                <p class="text-xs text-muted mt-1.5 leading-relaxed">
+                                    <span class="font-mono uppercase text-[10px] text-ink">Coursework:</span> Introduction to Machine Learning, Engineering Tools and Simulation
+                                </p>
+                            </div>
+                            <div class="pt-5 border-t border-hairline">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h3 class="font-semibold text-sm text-ink">San Diego State University</h3>
+                                    <span class="font-mono text-[11px] text-muted whitespace-nowrap">May 2026</span>
+                                </div>
+                                <p class="text-sm text-ink mt-0.5">B.S. in Mechanical Engineering</p>
+                                <p class="text-xs text-muted mt-1.5 leading-relaxed">
+                                    <span class="font-mono uppercase text-[10px] text-ink">Coursework:</span> Mechanics of Composite Structures, Applications of Thermodynamics, Powder-Based Manufacturing, Engineering Sensor Technology, Scalable Manufacturing of Emerging Technologies
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Technical Skills -->
+                    <div class="border-t-2 border-ink pt-6">
+                        <p class="font-mono text-xs uppercase text-accent mb-4">Technical Skills</p>
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="font-mono text-xs uppercase text-ink font-medium mb-2.5">Design &amp; Manufacturing</h3>
+                                <div class="flex flex-wrap gap-1.5 text-xs font-mono text-muted">
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">GD&amp;T</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">DFM/DFA</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">Tooling Design</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Engineering Drawings</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Composite Layup</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Vacuum Bagging</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Machining</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Rapid Prototyping</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Material Selection</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">BOM</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">SOLIDWORKS</span>
+                                </div>
+                            </div>
+                            <div class="pt-5 border-t border-hairline">
+                                <h3 class="font-mono text-xs uppercase text-ink font-medium mb-2.5">Quality &amp; Analysis</h3>
+                                <div class="flex flex-wrap gap-1.5 text-xs font-mono text-muted">
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">ANSYS FEA</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">SOLIDWORKS Simulation</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">Gage R&amp;R</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">CMM Inspection</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm text-ink">MATLAB</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Excel</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">IFS</span>
+                                    <span class="px-2 py-1 bg-surface border border-hairline rounded-sm">Arduino IDE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Certifications -->
+                    <div class="border-t-2 border-ink pt-6">
+                        <p class="font-mono text-xs uppercase text-accent mb-4">Certifications</p>
+                        <ul class="divide-y divide-hairline">
+                            <li class="py-3 first:pt-0">
+                                <p class="text-sm font-medium text-ink">SOLIDWORKS Design Associate (CSWA)</p>
+                                <p class="font-mono text-[11px] text-muted mt-0.5">Dassault Syst&egrave;mes</p>
+                            </li>
+                            <li class="py-3">
+                                <p class="text-sm font-medium text-ink">ENGR2000X: A Hands-on Introduction to Engineering Simulations</p>
+                                <p class="font-mono text-[11px] text-muted mt-0.5">CornellX &middot; Cornell University</p>
+                            </li>
+                            <li class="py-3">
+                                <p class="text-sm font-medium text-ink">Google AI Fundamentals</p>
+                                <p class="font-mono text-[11px] text-muted mt-0.5">Google</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. MINIMAL FOOTER / CONTACT
+         ===================================================================== -->
+    <footer id="contact" class="bg-surface scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-6 py-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-hairline">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">04 / Contact</p>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-2">Let&rsquo;s connect.</h2>
+                    <p class="text-sm text-muted">Irvine, CA &mdash; Open to mechanical, manufacturing, and aerospace engineering opportunities.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <div class="inline-flex items-center border border-ink rounded-sm overflow-hidden">
+                        <a href="mailto:sonnyshin@gmail.com" class="px-4 py-2.5 bg-ink text-white hover:bg-accent transition-colors">
+                            sonnyshin@gmail.com
+                        </a>
+                        <button onclick="copyEmail()" class="px-3 py-2.5 bg-surface text-ink hover:bg-panel transition-colors uppercase border-l border-ink">
+                            Copy
+                        </button>
+                    </div>
+                    <a href="tel:4082293466" class="px-4 py-2.5 border border-hairline rounded-sm text-ink hover:border-ink transition-colors">
+                        (408) 229-3466
+                    </a>
+                    <a href="https://linkedin.com/in/sonny-shin" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border border-hairline rounded-sm text-ink hover:border-ink hover:text-accent transition-colors">
+                        LinkedIn ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-mono text-muted">
+                <div>&copy; 2026 SONNY SHIN &middot; IRVINE, CA</div>
+                <div>Single-file static site &mdash; edit <span class="text-ink">index.html</span> directly in GitHub or any text editor.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SLIDE-OVER PROJECT TECHNICAL BRIEF DRAWER
+         ===================================================================== -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 bg-ink/40 z-40 hidden opacity-0"></div>
+    <aside id="project-drawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-surface border-l border-hairline z-50 transform translate-x-full overflow-y-auto shadow-2xl">
+        <div class="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm border-b border-hairline px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3 font-mono text-xs">
+                <span id="drawer-num" class="text-accent font-semibold">01</span>
+                <span class="text-hairline">/</span>
+                <span id="drawer-category" class="uppercase text-muted">Tooling &amp; Manufacturing</span>
+            </div>
+            <button onclick="closeDrawer()" class="font-mono text-xs uppercase text-muted hover:text-ink px-2.5 py-1 border border-hairline hover:border-ink rounded-sm transition-colors">
+                Close [ESC]
+            </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-8">
+            <div>
+                <div class="font-mono text-xs text-muted mb-2" id="drawer-meta">2026 &middot; SDSU Senior Design / General Dynamics OTS</div>
+                <h2 id="drawer-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Project Title</h2>
+            </div>
+
+            <!-- Key Metrics / Specs Bar -->
+            <div id="drawer-metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 bg-panel border border-hairline rounded-sm font-mono text-xs">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Structured Technical Brief -->
+            <div class="space-y-6 text-sm leading-relaxed">
+                <div>
+                    <h3 class="font-mono text-xs uppercase text-ink font-semibold mb-1.5">01 / Problem &amp; Objectives</h3>
+                    <p id="drawer-problem" class="text-muted"></p>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs uppercase text-ink font-semibold mb-1.5">02 / Engineering Method</h3>
+                    <p id="drawer-method" class="text-muted"></p>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs uppercase text-ink font-semibold mb-1.5">03 / Results &amp; Outcomes</h3>
+                    <p id="drawer-results" class="text-ink font-medium"></p>
+                </div>
+                <div>
+                    <h3 class="font-mono text-xs uppercase text-ink font-semibold mb-2">04 / Tools &amp; Methods</h3>
+                    <div id="drawer-tools" class="flex flex-wrap gap-1.5 font-mono text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Multi-Photo Gallery Grid inside Drawer -->
+            <div class="pt-4 border-t border-hairline">
+                <h3 class="font-mono text-xs uppercase text-ink font-semibold mb-3">Project Gallery</h3>
+                <div id="drawer-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-ink text-white font-mono text-xs px-4 py-2.5 rounded-sm opacity-0 pointer-events-none translate-y-2 z-50">
+        Copied sonnyshin@gmail.com
+    </div>
+
+    <!-- =====================================================================
+         EDIT HERE: PROJECT DATA & IMAGES
+         To add your own photos:
+         1. Upload your photo (e.g. "synchro-assembly.jpg") into the same folder as index.html.
+         2. In the project object below, change `coverImage: null` to `coverImage: 'synchro-assembly.jpg'`.
+         3. For the pop-out drawer gallery, change `src: null` inside `gallery: [...]` to `src: 'your-photo.jpg'`.
+         ===================================================================== -->
+    <script>
+        const projects = [
+            {
+                num: '01',
+                title: 'Automated Synchro Tester',
+                org: 'SDSU Senior Design / General Dynamics OTS',
+                year: '2025–2026',
+                category: 'Tooling & Manufacturing',
+                summary: 'Led manufacturing and custom fixture design, cutting capital cost from $20.8K to $4.4K and reducing Gage R&R variation to 34.48%.',
+                // EDIT HERE: Set coverImage to a filename like 'synchro-cover.jpg' when uploaded
+                coverImage: null,
+                coverPlaceholder: 'Drop synchro-tester.jpg (CAD / hardware build)',
+                metrics: [
+                    { label: 'Cost Reduction', value: '$20.8K → $4.4K' },
+                    { label: 'Parts Delivered', value: '19 Custom Parts' },
+                    { label: 'Gage R&R Variation', value: '87.27% → 34.48%' }
+                ],
+                problem: 'Design and manufacture an automated synchro tester for sponsor General Dynamics Ordnance & Tactical Systems while avoiding a lengthy $20.8K CapEx approval cycle for a commercial dividing-head.',
+                method: 'Pivoted to a $4.4K custom mechanical design and ran Manufacturing and Test Readiness Reviews across a cross-functional ME/ECE/CE team. Generated CAM toolpaths as a contingency before coordinating fabrication with the GD toolmaker. Redesigned a universal clamp accommodating 4 synchro sizes with 50 oz-in radial preload and validated thermal expansion in ANSYS FEA (mesh refinement 6mm to 0.75mm, <1% error).',
+                results: 'Delivered 19 custom parts with 100% of Spring schedule tasks closed. Executed 6 Gage R&R studies with GD technicians, cutting measurement system variation from 87.27% down to 34.48%.',
+                tools: ['SOLIDWORKS', 'ANSYS FEA', 'CAM Toolpaths', 'GD&T', 'Gage R&R', 'DFM/DFA'],
+                gallery: [
+                    { src: null, caption: 'FIG 01.1 — Universal clamp CAD / prototype' },
+                    { src: null, caption: 'FIG 01.2 — ANSYS thermal expansion FEA plot' },
+                    { src: null, caption: 'FIG 01.3 — Machined assembly & fitment testing' },
+                    { src: null, caption: 'FIG 01.4 — CAM machining / shop-floor setup' }
+                ]
+            },
+            {
+                num: '02',
+                title: 'Precision Tooling & Shop-Floor Engineering',
+                org: 'General Dynamics Ordnance & Tactical Systems',
+                year: '2026',
+                category: 'Tooling & Manufacturing',
+                summary: 'Owned 6 precision tooling designs across 4 IPTs, supported 4 contractual ramp-ups, and eliminated 3 shop-floor bottlenecks.',
+                coverImage: null,
+                coverPlaceholder: 'Drop gd-tooling.jpg (representative photo / graphic)',
+                metrics: [
+                    { label: 'Tooling Owned', value: '6 Precision Types' },
+                    { label: 'Designs Reviewed', value: '50+ Molding Tools' },
+                    { label: 'Bottlenecks Fixed', value: '3 Shop-Floor Fixes' }
+                ],
+                problem: 'Support increasing contractual product demand across 4 Integrated Product Teams (IPTs) while improving technician ergonomics and reducing legacy tooling bottlenecks on the production floor.',
+                method: 'Designed precision manufacturing tooling in SOLIDWORKS with full GD&T and DFM/DFA, managing the lifecycle from tooling request through IFS release. Reverse-engineered legacy tooling to issue updated modular drawings for 4 ramp-ups. Reviewed 50+ vacuum and transfer molding tool designs for weight reduction and design flaws.',
+                results: 'Eliminated 3 shop-floor bottlenecks by designing modular tooling extensions, retrofitting custom silicone cushioning, and re-engineering single-clamp fixtures into 3-clamp assemblies to mitigate technician injury.',
+                tools: ['SOLIDWORKS', 'GD&T', 'DFM/DFA', 'IFS ERP', 'Reverse Engineering', 'Tooling Design'],
+                gallery: [
+                    { src: null, caption: 'FIG 02.1 — Tooling layout / public-safe diagram' },
+                    { src: null, caption: 'FIG 02.2 — Ergonomic fixture concept sketch' }
+                ]
+            },
+            {
+                num: '03',
+                title: 'Aztec Aerospace Design (Design, Build, Fly)',
+                org: 'SDSU AIAA Competition Team',
+                year: '2025–2026',
+                category: 'Composites & Aero',
+                summary: 'Fabricated carbon fiber fuselage, wings, and landing gear for 2 competition aircraft via composite layup and vacuum bagging.',
+                coverImage: null,
+                coverPlaceholder: 'Drop dbf-aircraft.jpg (carbon fiber layup / plane)',
+                metrics: [
+                    { label: 'Aircraft Built', value: '2 Competition Units' },
+                    { label: 'Structures', value: 'Fuselage / Wing / Gear' },
+                    { label: 'Process', value: 'Vacuum Bagging' }
+                ],
+                problem: 'Manufacture lightweight, structurally reliable carbon fiber airframe components for two AIAA Design, Build, Fly competition aircraft under tight weight and schedule constraints.',
+                method: 'Executed composite wet layup, trimming, curing, and vacuum bagging processes for fuselage shells, wing cores/ailerons, and landing gear. Conducted pre-flight electrical and mechanical inspections prior to test flights.',
+                results: 'Successfully delivered lightweight composite structures for both competition aircraft and supported reliable flight testing through structured pre-flight verification.',
+                tools: ['Composite Layup', 'Vacuum Bagging', 'Trimming', 'Pre-Flight QA', 'Aerospace Mfg'],
+                gallery: [
+                    { src: null, caption: 'FIG 03.1 — Vacuum bagging setup' },
+                    { src: null, caption: 'FIG 03.2 — Cured carbon fiber fuselage in mold' },
+                    { src: null, caption: 'FIG 03.3 — Wing core & aileron assembly' },
+                    { src: null, caption: 'FIG 03.4 — Landing gear & machined fixture' }
+                ]
+            },
+            {
+                num: '04',
+                title: 'Bio-Inspired Adhesion Patch',
+                org: 'SDSU Yang Lab',
+                year: '2024',
+                category: 'Research & Mechatronics',
+                summary: 'Remora-inspired skin-safe adhesion device SLA-printed in superflex resin achieving stable multi-hour suction.',
+                coverImage: null,
+                coverPlaceholder: 'Drop adhesion-patch.jpg (SLA resin print)',
+                metrics: [
+                    { label: 'Optimal Geometry', value: '45° Angled Teeth' },
+                    { label: 'Process', value: 'SLA 3D Printing' },
+                    { label: 'Material', value: 'Superflex Resin' }
+                ],
+                problem: 'Design a skin-safe, repeatable attachment device inspired by remora fish adhesion physics to secure wearable health monitoring systems through motion and environmental changes.',
+                method: 'Led a 2-student research team creating parametric SOLIDWORKS configurations with varied tooth angles and suction cup geometries. Printed overnight iterations on an SLA resin printer using superflex resin and ran controlled suction force tests.',
+                results: 'Identified that 45° angled teeth paired with deeper suction cavities delivered stable, skin-safe adhesion for multiple continuous hours.',
+                tools: ['SOLIDWORKS', 'SLA 3D Printing', 'Superflex Resin', 'Prototyping', 'Lab Testing'],
+                gallery: [
+                    { src: null, caption: 'FIG 04.1 — Printed superflex resin patch' },
+                    { src: null, caption: 'FIG 04.2 — SLA slicer & support setup' }
+                ]
+            },
+            {
+                num: '05',
+                title: 'Commercial Aircraft Accessory Gearbox',
+                org: 'SDSU Machine Design (Group of 8)',
+                year: '2025',
+                category: 'Analysis & CAD',
+                summary: '16-gear, 10-shaft conceptual gearbox in Grade 2 H-11 AUSformed steel designed to AGMA standards for 10⁸ cycles.',
+                coverImage: null,
+                coverPlaceholder: 'Drop gearbox-layout.jpg (schematic / S-N curve)',
+                metrics: [
+                    { label: 'Configuration', value: '16 Gears / 10 Shafts' },
+                    { label: 'Service Life', value: '10⁸ Cycles (AGMA)' },
+                    { label: 'RPM Tolerance', value: '±10 RPM Target' }
+                ],
+                problem: 'Design a commercial aircraft accessory gearbox mounting below the engine compressor case to power four accessories while surviving 10⁸ cycles under moderate shock loading.',
+                method: 'Developed a 16-gear, 10-shaft layout using Grade 2 H-11 AUSformed steel and 20° pressure angle uncrowned spur gears. Used compounded gears for large RPM step-downs, calculated AGMA bending/contact stresses, and built shaft fatigue (S-N) curves plus shear/bending diagrams.',
+                results: 'All four accessories operated within ±10 rpm tolerance and met or exceeded safety factor targets. Final conceptual weight was 296.98 lbf (exceeding the 260 lbf target due to steel selection; flagged for revision).',
+                tools: ['AGMA Standards', 'Fatigue Analysis', 'Shear/Moment Diagrams', 'MATLAB', 'Gear Sizing'],
+                gallery: [
+                    { src: null, caption: 'FIG 05.1 — 16-gear layout & engine mount drawing' },
+                    { src: null, caption: 'FIG 05.2 — H-11 Steel S-N fatigue curve & diagrams' }
+                ]
+            },
+            {
+                num: '06',
+                title: 'Conceptual Torsion Bar Suspension System',
+                org: 'SDSU Machine Design',
+                year: '2025',
+                category: 'Analysis & CAD',
+                summary: 'Hollow AISI 4140 Q&T steel torsion bar with ANSI B92.1-1996 involute splines sized for 10⁶ torque cycles.',
+                coverImage: null,
+                coverPlaceholder: 'Drop torsion-bar.jpg (CAD drawing / assembly)',
+                metrics: [
+                    { label: 'Shaft Material', value: 'AISI 4140 Q&T Steel' },
+                    { label: 'Spline Standard', value: 'ANSI B92.1-1996' },
+                    { label: 'Service Life', value: '10⁶ Torque Cycles' }
+                ],
+                problem: 'Design a conceptual steel torsion bar suspension system supporting a wheel and tire assembly via an axle and lever arm within strict geometric and factor-of-safety limits.',
+                method: 'Selected AISI 4140 Q&T steel (shaft/axle), Aluminum 2024-T3 (bearing support), and SAE Grade 8 bolts. Performed torsion, internal involute spline (8/16 pitch), and DE-Soderberg fatigue analysis. Sized bolts for yield, overload, and separation.',
+                results: 'Produced a lightweight hollow shaft design meeting all strength, fatigue, and shock-load safety requirements with complete dimensioned engineering drawings.',
+                tools: ['DE-Soderberg', 'ANSI B92.1-1996', 'Bolt Stiffness', 'Engineering Drawings', 'Material Selection'],
+                gallery: [
+                    { src: null, caption: 'FIG 06.1 — Torsion bar assembly schematic' },
+                    { src: null, caption: 'FIG 06.2 — Lever arm & bearing support drawings' }
+                ]
+            },
+            {
+                num: '07',
+                title: 'Composite Laminate & Tokelau Energy Analysis',
+                org: 'SDSU Coursework Analysis Showcase',
+                year: '2025',
+                category: 'Analysis & CAD',
+                summary: 'Dual study: (a) 8-ply glass/epoxy A/B/D failure analysis in MATLAB; (b) Tokelau 100% solar + battery grid vs. diesel.',
+                coverImage: null,
+                coverPlaceholder: 'Drop laminate-tokelau.jpg (MATLAB plot / chart)',
+                metrics: [
+                    { label: 'Laminate Model', value: '8-Ply Glass/Epoxy' },
+                    { label: 'Solar + Storage', value: '1.71 MW / 13.33 MWh' },
+                    { label: 'CO₂ Eliminated', value: '1,788.5 tons/yr' }
+                ],
+                problem: 'Evaluate structural failure limits of an 8-ply symmetric glass/epoxy laminate under combined thermal/mechanical loads, and independently analyze a 24/7 renewable microgrid versus diesel generation for Tokelau (8,000 kWh/day).',
+                method: '(a) Built a MATLAB script computing Q-matrix transformations, A/B/D matrices, midplane strains/curvatures, and first-ply failure across 3 load cases. (b) Sized a 400 kW diesel baseline against a 1.711 MW solar + 13.33 MWh Li-ion battery system with 1.5 days backup.',
+                results: 'Identified first-ply failure in the 45° plies under combined bending and transverse tension (Case 1). Showed the solar + battery system eliminates 1,788.5 tons of annual CO₂ and $2.03M/yr in diesel fuel costs.',
+                tools: ['MATLAB', 'Classical Laminate Theory', 'A/B/D Matrices', 'Thermodynamics', 'Economic Analysis'],
+                gallery: [
+                    { src: null, caption: 'FIG 07.1 — Global stress & strain across thickness' },
+                    { src: null, caption: 'FIG 07.2 — Tokelau solar irradiation & cost table' }
+                ]
+            },
+            {
+                num: '08',
+                title: 'Mechatronic Sonic Car',
+                org: 'SDSU Engineering Sensor Technology',
+                year: '2024',
+                category: 'Research & Mechatronics',
+                summary: 'Autonomous Arduino Uno rover using HC-SR04 ultrasonic sensing and L298N PWM motor control for maze traversal.',
+                coverImage: null,
+                coverPlaceholder: 'Drop sonic-car.jpg (Arduino rover / wiring)',
+                metrics: [
+                    { label: 'Controller', value: 'Arduino Uno (PWM)' },
+                    { label: 'Sensing', value: 'HC-SR04 Ultrasonic' },
+                    { label: 'Repeatability', value: '2/2 Runs Per Task' }
+                ],
+                problem: 'In a team of four, design, wire, and program an autonomous sonar-guided vehicle capable of completing four navigation objectives—including distance holding, box escape, and maze traversal—twice without failure.',
+                method: 'Integrated an Arduino Uno, L298N motor driver, 9V battery power distribution, and HC-SR04 ultrasonic sensor. Added high-traction wheel wraps to reduce slip and tuned PWM duty cycles for smooth closed-loop distance control.',
+                results: 'Completed all four autonomous objectives reliably with zero oscillations during distance holding and repeatable box escape and maze traversal.',
+                tools: ['Arduino IDE', 'L298N Driver', 'HC-SR04 Sonar', 'PWM Control', 'Circuit Wiring'],
+                gallery: [
+                    { src: null, caption: 'FIG 08.1 — Assembled Arduino sonic car' },
+                    { src: null, caption: 'FIG 08.2 — Pinout & wiring schematic' }
+                ]
+            }
+        ];
+
+        let currentFilter = 'All';
+
+        function renderProjects() {
+            const grid = document.getElementById('project-grid');
+            const filtered = currentFilter === 'All'
+                ? projects
+                : projects.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filtered.map(p => {
+                const realIndex = projects.findIndex(item => item.num === p.num);
+                const mediaHtml = p.coverImage
+                    ? `<img src="${p.coverImage}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">`
+                    : `<div class="w-full h-full placeholder-grid flex flex-col items-center justify-center p-4 text-center">
+                           <svg class="w-6 h-6 text-muted/40 mb-2" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                           </svg>
+                           <span class="font-mono text-[11px] text-muted">${p.coverPlaceholder}</span>
+                       </div>`;
+
+                return `
+                    <article onclick="openDrawer(${realIndex})" class="group cursor-pointer bg-surface border border-hairline rounded-sm overflow-hidden hover:border-ink transition-colors flex flex-col">
+                        <!-- 16:9 Image Container -->
+                        <div class="aspect-video w-full border-b border-hairline overflow-hidden relative">
+                            ${mediaHtml}
+                            <div class="absolute top-3 left-3 bg-surface/95 border border-hairline px-2 py-0.5 font-mono text-[10px] font-semibold text-ink rounded-sm">
+                                ${p.num}
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted mb-2">
+                                <span class="uppercase text-accent">${p.category}</span>
+                                <span>${p.year}</span>
+                            </div>
+                            <h3 class="text-lg font-semibold tracking-tight text-ink group-hover:text-accent transition-colors mb-2">
+                                ${p.title}
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed mb-4 flex-1">
+                                ${p.summary}
+                            </p>
+                            <div class="pt-3 border-t border-hairline flex items-center justify-between font-mono text-[11px]">
+                                <span class="text-muted truncate pr-3">${p.org}</span>
+                                <span class="text-ink group-hover:text-accent whitespace-nowrap font-medium">Brief &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterProjects(category, btnEl) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderProjects();
+        }
+
+        // Slide-over Drawer Controls
+        function openDrawer(index) {
+            const p = projects[index];
+            document.getElementById('drawer-num').textContent = p.num;
+            document.getElementById('drawer-category').textContent = p.category;
+            document.getElementById('drawer-meta').textContent = `${p.year} · ${p.org}`;
+            document.getElementById('drawer-title').textContent = p.title;
+            document.getElementById('drawer-problem').textContent = p.problem;
+            document.getElementById('drawer-method').textContent = p.method;
+            document.getElementById('drawer-results').textContent = p.results;
+
+            document.getElementById('drawer-metrics').innerHTML = p.metrics.map(m => `
+                <div>
+                    <div class="text-[10px] uppercase text-muted mb-0.5">${m.label}</div>
+                    <div class="text-ink font-semibold">${m.value}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('drawer-tools').innerHTML = p.tools.map(t => `
+                <span class="px-2 py-1 bg-panel border border-hairline rounded-sm text-ink">${t}</span>
+            `).join('');
+
+            document.getElementById('drawer-gallery').innerHTML = p.gallery.map(img => `
+                <div>
+                    <div class="aspect-video border border-hairline rounded-sm overflow-hidden mb-1.5">
+                        ${img.src
+                            ? `<img src="${img.src}" alt="${img.caption}" class="w-full h-full object-cover">`
+                            : `<div class="w-full h-full placeholder-grid flex items-center justify-center p-3 text-center">
+                                   <span class="font-mono text-[10px] text-muted">Drop image file here</span>
+                               </div>`
+                        }
+                    </div>
+                    <p class="font-mono text-[10px] text-muted">${img.caption}</p>
+                </div>
+            `).join('');
+
+            const backdrop = document.getElementById('drawer-backdrop');
+            const drawer = document.getElementById('project-drawer');
+            backdrop.classList.remove('hidden');
+            void backdrop.offsetWidth;
+            backdrop.classList.remove('opacity-0');
+            drawer.classList.remove('translate-x-full');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeDrawer() {
+            const backdrop = document.getElementById('drawer-backdrop');
+            const drawer = document.getElementById('project-drawer');
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => backdrop.classList.add('hidden'), 250);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        // One-click email copy (iFrame safe)
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'sonnyshin@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied sonnyshin@gmail.com');
+            } catch (err) {
+                showToast('Failed to copy');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2200);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderProjects);
+    </script>
+</body>
+</html>
